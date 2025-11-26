@@ -77,8 +77,8 @@ Route.post('/login', async (req, res) => {
     const transporter = await nodemailer.createTransport({
       service: 'gmail', 
       auth: {
-        user: "anuragsharma62835@gmail.com",
-        pass: "swov ijqj pzul aeco",
+        user: "",
+        pass: "",
       },
     });
     if (find) {
@@ -86,7 +86,7 @@ Route.post('/login', async (req, res) => {
         res.status(200).json({ message: 'login successfull', details: find, AccessToken: token })
 
         const info = await transporter.sendMail({
-          from: '"Anurag Sharma" <anuragsharma62835@gmail.com>',
+          from: '"Anurag Sharma" <>',
           to: email,
           subject: "Hello ✔",
           text: "Welcome Back", 
